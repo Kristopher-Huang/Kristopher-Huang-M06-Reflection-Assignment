@@ -1,0 +1,307 @@
+---
+title: "Kris-Huang-M06-Reflection-Assignment"
+author: "Kris Huang"
+subtitle: "IBM 3202.01"
+date: "03-11-26"
+date-format: "MMMM D, YYYY"
+format:
+  html: 
+    toc: true
+    toc-depth: 4
+    toc-location: right-body
+    number-sections: true
+    code-line-numbers: true
+    code-fold: false
+    code-link: true
+    embed-resources: true
+    df-print: paged
+editor: visual
+execute: 
+  freeze: auto
+  warning: false
+  error: true
+---
+
+# Summarizing what I learned Tidyverse tricks in Step 1
+
+Below are brief summaries of tidyverse tricks that I'm not familiar with and I learned about in Step 1.
+
+## Count()
+
+The **count()** function from the **dplyr** package is used to find the frequency of values in a dataset. It's possible to count by different variables or multiple variables at once. However, it comes with arguments, which consist of **sort**, **wt**, and **name**. **Sort** organizes the outputs by how frequent they are in a descending order, with the most frequently occurring values appearing at the top. **Wt** (aka **Weight**) sums up the values in a column, producing a total. **Name** allows you to customize the resulting count column.
+
+Count() can also be used to **create new variables**, with the example shown in the video aggregating years into decades, meaning instead of a list of assorted years, the years are changed into decades with increments of 10, starting from 1900. Alternatively, the **group_by()** function can be used instead.
+
+## Add_count()
+
+The **add_count()** function from the **dplyr** package is used to add a new column with the frequency counts without changing the number of rows in the dataset. It's helpful for simplifying a three-step process where **group_by()**, **mutate()**, and **ungroup()** are used together to group mutate with n() since add_count() **does the process all by itself**, as demonstrated in the video. Add_count() can also be **combined with filter()** to only display data that's above or below a certain threshold.
+
+## Fct_lump()
+
+The **fct_lump()** function from the **forcats** package is used **clean up charts or tables with too many small categories by sorting them into an "Other" category**. As shown in the video, it's used in conjunction with **mutate()** to reduce clutter on a box chart. This can be helpful for the creation of plots from datasets with many categories, which I've seen in previous assignments such as bar plots that have too many bars.
+
+## Scale_x \_log10() and scale_y_log10()
+
+The **scale_x log10** and **scale**\_**y_log10()** functions from the **ggplot2** package are used to **transform the x or y-axis to a base-10 logarithmic scale**. The video shows that they can be used to **adjust the scale of an axis to improve the distribution on a plot**, as shown with a bar plot where the x-axis values are in the thousands, but the majority of data values on the axis are below 100, leaving the middle and right side of the plot bare, so **scale_x_log10** is used to improve it. These are helpful for when you have a **dataset with mostly lower values, but have high scaling due to outliers**. They help make the plots more visually appealing.
+
+## Crossing()
+
+The **crossing()** function from the **tidyr** package is used to **fix vectors and creates a tibble with every combination of them**. It's useful for **removing duplicate values, sorting variables, and finding missing observations**. The video shows that it can be used to plot **mathematical curves** and **tidy simulations**.
+
+## Separate()
+
+The **separate()** function from the **tidyr** package is used to **take a single column and split it into multiple columns based on a regular expression or string**. This is useful for if **a dataset has multiple variables clumped together in a single column and you would like to split them into their own separate columns**.
+
+## Extract()
+
+The **extract()** function from the **tidyr** package is used to **pull data that's not necessarily separated by a delimiter, but trapped within a pattern of a column**. This is helpful for when you want to **separate two variables that are stuck together in a single column**. The example in the video shows a chart of Bob Ross episodes, where the episode column has the data listed with Season and Episode clumped together, and **extract()** is used to separate the S (Season) and E (Episode) into their own columns.
+
+------------------------------------------------------------------------
+
+# Thoughts on David Robinson's screencast performance in Step 2
+
+After watching the presentation, I think David Robinson's screencast **made data sorting and analyzing in R look effective, clean, and a better option compared to those like Excel**. While Excel is useful for smaller datasets and basic tasks, R allows for things like **advanced statistics**, **better visualization**, and **huge datasets**. The various functions allow you to **sort data based on different variables**, **organize messy datasets easily**, and **create more visually appealing charts and plots**.
+
+The video shows him using familiar functions such as **ggplot()** and **mutate()** as well as functions I'm not very familiar with such as **filter()** and **scale_y_continuous()**. Familiar processes are also shown such as creating plots and improving them in addition to new ones. One example around **29:07** introduces a process that creates a plot that displays the countries' flags as representations of the values, likely using the **geom_flag()** function. However I find the processes he demonstrates to be **more complicated than usual due to him using datasets I've never seen before, multiple different arguments in each function, and stacking so many functions and arguments in one code block**. While the processes he demonstrates are more intricate and professional, I personally still prefer to keep things simple and less complicated. Plus, remembering what all the functions and arguments do is a hassle.
+
+Overall, this presentation demonstrates that while working with data visualization in R can be complicated, the reward pays off, especially when working in a job that requires organizing and visualizing large amounts of data. This is due to R being **modular and flexible**.
+
+------------------------------------------------------------------------
+
+# Comparison between Initial Data Cleaning and Further Cleaning
+
+Initial Data Cleaning and Further Cleaning are **phases of data preparation that progressively refine a dataset**. Below are differences between the two:
+
+:::::: columns
+::: {.column width="47.5%"}
+## Initial Data Cleaning
+
+-   Used to fix **immediate errors**.
+
+-   Process is done **immediately after data collection or extraction**.
+
+-   Prolific data is combined by reading **.csv** files.
+
+-   Multiple **tibbles** are created, each with different numbers of rows.
+
+-   The data is explored by inspecting variables and filtering.
+
+-   Data is fixed by **removing duplicates**, **fixing mistakes**, and **standardizing the format**.
+
+-   Data from SPSS can be set up from **.sav** files. A data dictionary can be set up using **view_df()** to view things like **data ID**, **variable names**, **labels**, **values**, and **value labels**.
+:::
+
+::: {.column width="5%"}
+:::
+
+::: {.column width="47.5%"}
+## Further Cleaning
+
+-   Used for **strategic enrichment** and **validation of data for long-term reliability**.
+
+-   Process is done during **Exploratory Data analysis**.
+
+-   After data is explored and a tibble chart is created, different functions such as describe(), count(), and unique() are used to pick out certain unique values.
+
+-   Parts of the dataset are singled out and refined using functions like **count()**, **mutate()** and **summarize()** in order to view the data for certain variables such as perceived behaviors at visited establishments.
+
+-   Data is further "cleaned" by mainly using the **filter()** function for the noticing COVID-19 safety features at coffee shops section.
+
+-   The process is repeated for several other COVID-19 related variables.
+:::
+::::::
+
+The differences between the processes impact the sample size differently depending on whether they **exclude** or **modify** observations. **Initial Cleaning** tends to remove redundant or irrelevant data entries, which results in an overall smaller sample size, while **Further Cleaning** prefers preserving the sample size by removing only the most extreme variables and filling in the gaps.
+
+------------------------------------------------------------------------
+
+# My impression on Revealjs
+
+After creating my first **Revealjs** presentation slides, I couldn't help but compare it to **PowerPoint** and **Google Slides**.
+
+:::::: columns
+::: {.column width="47.5%"}
+From what I can gather, **Revealjs**:
+
+-   Can be hosted as a website on different platforms like GitHub.
+
+-   Allows a greater amount of control with functions and arguments.
+
+-   Allows you to modify various settings through SCSS or CSS files. Some features can only be utilized on these files.
+
+-   Can allow you to create and display high-quality data visualizations.
+
+-   Supports sub-slides underneath a main slide.
+
+-   Allows for collaborative coding projects if connected with Git.
+:::
+
+::: {.column width="5%"}
+:::
+
+::: {.column width="47.5%"}
+**PowerPoint** and **Google Slides** are what I'm more familiar with, having used them for a long time.
+
+-   They are more simple to use.
+
+-   You can insert files and images by copy and pasting or dragging them in.
+
+-   You can change settings with a few clicks.
+
+-   There are pre-made templates for you to choose from and go from there.
+
+-   Google Slides allows you to easily share the project with others via email, allowing for multiple people to work on is simultaneously.
+
+-   PowerPoint doesn't require online network connection, allowing projects to be worked on offline.
+
+-   PowerPoints can be uploaded onto Google Slides. At the same time, Google Slides can be downloaded into PowerPoint documents.
+:::
+::::::
+
+Overall, I still prefer **PowerPoint** and **Google Slides** over Revealjs since I'm most familiar with them and they are more simpler to use.
+
+## Revealjs Capabilities
+
+The capabilities I learned from the Revealjs video:
+
+-   Much like a standard Quarto document, you can **load packages** and **utilize datasets** in Revealjs.
+
+-   Parts of a presentation can be changed using **SCSS** or **CSS files** such as **background and text color**, **text size**, **fonts**, **themes**, **code blocks**, **callouts**, **fragments**, **headers**, **footers**, and **text and image positioning**. Certain options can only be used with SCSS or CSS files.
+
+-   Alternatively, they can be done **manually in R** if you know how.
+
+-   Data visualizations can be done in the slides.
+
+-   **Sub-slides** can be created under the main slides.
+
+-   **Multiplex** allows you to control others' slides remotely.
+
+## Strengths and Weaknesses of Revealjs
+
+The main **strengths** of Revealjs include the **versatility thanks to the** **numerous functions and arguments that can be used to modify your presentation**, **the option to use SCSS or CSS files to modify the presentation for better consistency**, **the ability to do high quality data visualization on the slides**, and the **ability to upload the presentation online to a platform as a standalone website or part of one**. This makes Revealjs more **modular and versatile** compared to PowerPoint.
+
+The main weaknesses of Revealjs include it **being more complicated to use** and **presentations** **taking longer to make an intricate presentation due to the amount of coding required**. PowerPoint is much simpler to use and many things can be done with a click or a few. The bottom line is that **Revealjs is more difficult to use overall compared to PowerPoint**.
+
+------------------------------------------------------------------------
+
+# My Revealjs Presentation
+
+[Here](https://kristopher-huang.github.io/Kristopher-Huang-First-Revealjs-Presentation-Slides/#/title-slide) is the link to my Revealjs Presentation published on GitHub.
+
+The presentation essentially describes what I will likely plan to do for my Portfolio Website project and describes the pages I'll likely create for it. My plans may be subject to change though so I would treat this as a possible outline of sorts.
+
+What I learned from this experience is that this is an **alternative way to create presentation slides that involves coding**, **which can provide many more ways to make the presentation look well-made and professional**. It does provide some advantages such as **being able to choose any color you wish for the text or background** and **being able to produce more high-quality data visualizations**. Honestly, while I'm currently fine with using R to write and publish reports, I still prefer to use PowerPoint or Google Slides because they are **simpler to use and you can still create well-made presentations with them**. Plus, I rarely ever used them to make data visualizations anyway.
+
+------------------------------------------------------------------------
+
+# Three Advanced Wrangling Concepts
+
+```{r}
+#Loading tidyverse and nycflights13
+library(tidyverse)
+library(nycflights13)
+```
+
+Below are thee advanced wrangling concepts, their usage described, and an example provided for each.
+
+## Using Rank Functions
+
+The function below utilizes the rank functions, **row_number()**, **min_rank()**, and **dense_rank()**.
+
+-   **row_number()** is used to **give every input a unique rank**.
+
+-   **min_rank()** is used to **give every tie the same (smallest) value** to handle **multiple duplicates occupying a slot**. Useful for **competition ranking**. Ex. If 3 people tie for 1st, the next person is automatically 4th.
+
+-   **dense_rank()** is similar to min_rank(), but **doesn't leave any gaps**. Useful for **ranking levels or categories without skipping any values**. Ex. If 3 people tie for 1st, the next person is automatically 2nd.
+
+```{r}
+x <- c(5, 1, 3, 2, 2, NA)
+row_number(x)
+min_rank(x)
+dense_rank(x)
+
+df <- data.frame(
+  grp = c(1, 1, 1, 2, 2, 2, 3, 3, 3),
+  x = c(3, 2, 1, 1, 2, 2, 1, 1, 1),
+  y = c(1, 3, 2, 3, 2, 2, 4, 1, 2),
+  id = 1:9
+)
+
+df |>
+  group_by(grp) |>
+  mutate(grp_id = row_number())
+```
+
+## Proportional Ranking Functions
+
+The function below utilizes proportional ranking functions, **cume_dist()** and **percent_rank()**.
+
+-   **cume_dist()** counts the total number of values less than or equal to x_i and divides it by the amount of observations. This is typically used to **find the top percentage of a dataset**.
+
+-   **percent_rank()** counts the total number of values less than x_i and divides it by the amount of observations minus 1. This is useful for **standardizing certain types of data like test results or salary distributions to find which percentile a specific value occupies**.
+
+```{r}
+x <- c(5, 1, 3, 2, 2)
+
+cume_dist(x)
+sapply(x, function(xi) sum(x <= xi) / length(x))
+
+percent_rank(x)
+sapply(x, function(xi) sum(x < xi) / (length(x) - 1))
+```
+
+## Primary Keys and Foreign Keys
+
+The function below utilizes **Primary** and **Foreign Keys**.
+
+-   **Primary Keys** are used to **identify an observation in its own table**. They are used to **remove duplicates during data cleaning**, **prepare tables for joining**, and to **document the structure of Data Models**.
+
+-   **Foreign Keys** are used to **identify an observation in another table**. They are used to **bring in supplemental data from another table**, **filter out rows in a table that don't have a matching parent**, and **optimize query execution plans**.
+
+```{r}
+# plane$tailnum Primary Key
+planes %>%
+  count(tailnum) %>%
+  filter(n > 1)
+
+planes %>%
+  select(tailnum) %>%
+  duplicated() %>%
+  max()
+
+# flights$tailnum Foreign Key
+flights %>%
+  count(tailnum) %>%
+  filter(n > 1) |>
+  arrange(-n)
+
+weather %>%
+  count(year, month, day, hour, origin) %>%
+  filter(n > 1)
+
+# airports$faa used as a primary key
+airports %>%
+  count(faa) %>%
+  filter(n > 1)
+
+# The Primary Key in the flights table
+flights %>%
+  count(year, month, day, flight) %>%
+  filter(n > 1)
+
+flights %>%
+  count(year, month, day, tailnum) %>%
+  filter(n > 1)
+```
+
+------------------------------------------------------------------------
+
+# What I liked about working with the tools in this module
+
+When I went through this module and watch the videos, I can say that what I liked most about working with what I'm shown was that **the videos explain what the codes do and feature codes that we can copy down, modify, and test out**. I feel like I **learn better if I have examples and instructions to go off of instead of just being told to go in blind**. For example, the video on Revealjs **helped me with creating my own presentation and figuring out how to use what I'm shown**, and **the lecture videos show example code blocks that I can copy down and experiment with**.
+
+------------------------------------------------------------------------
+
+# The challenge of mastering the wrangling tools
+
+The biggest challenge for me was **trying to understand what all the functions do, what the arguments do, and what happens when some of them are used together**. There are simply so many of them and I'm learning about new ones with every new assignment. The demonstrations explain and show what some of them can do, but **figuring out how to implement them can be tough**, especially when using them in a combination. One of my fears is that I could end up **making one mistake**, **ruin the entire code block in the process**, and **not know how to fix it and have to start over**. For me, the best way to overcome the challenge is to **have demonstrations and examples available that show specialized scenarios involving the functions and arguments** and **AI assistance such as Positron's AI Assistant**, **which can provide guidance and solutions to problems**.
